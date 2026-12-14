@@ -258,7 +258,8 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
 .hk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (max-width:420px){.hk-form{grid-template-columns:minmax(0,1fr) auto}.hk-form .btn{grid-column:1/-1}.now-title{font-size:30px}}
 .city svg{width:30px;height:20px;border-radius:3px;display:block;margin:0 auto 6px;box-shadow:0 0 0 1px var(--line)}
-.cities{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.cities{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:420px){.cities{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (prefers-reduced-motion:reduce){.now-title::after{animation:none}}
 
 </style>
@@ -434,20 +435,18 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
       <p class="hero-quote">Disiplin, motivasyonun bittiği yerde başlar.</p>
     </div>
     <div>
-      <span class="label">Rota</span>
+      <span class="label">Kariyer rotası</span>
       <div class="cities" style="margin-top:8px">
-        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg><b>MAD</b><span>İspanya</span></div>
-        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="3" width="30" height="1.6"/><rect y="6.2" width="30" height="1.6"/><rect y="9.4" width="30" height="1.6"/><rect y="12.6" width="30" height="1.6"/><rect y="15.8" width="30" height="1.6"/></g><rect width="13" height="10.6" fill="#3C3B6E"/></svg><b>JFK</b><span>ABD</span></div>
-        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="3" width="30" height="1.6"/><rect y="6.2" width="30" height="1.6"/><rect y="9.4" width="30" height="1.6"/><rect y="12.6" width="30" height="1.6"/><rect y="15.8" width="30" height="1.6"/></g><rect width="13" height="10.6" fill="#3C3B6E"/></svg><b>BOS</b><span>Boston · MIT</span></div>
-        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="3" width="30" height="1.6"/><rect y="6.2" width="30" height="1.6"/><rect y="9.4" width="30" height="1.6"/><rect y="12.6" width="30" height="1.6"/><rect y="15.8" width="30" height="1.6"/></g><rect width="13" height="10.6" fill="#3C3B6E"/></svg><b>LAS</b><span>Las Vegas · Black Hat</span></div>
-        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EE1C25"/><polygon fill="#FFFF00" points="6,2.5 7.1,5.6 10.4,5.7 7.8,7.7 8.7,10.8 6,9 3.3,10.8 4.2,7.7 1.6,5.7 4.9,5.6"/></svg><b>PEK</b><span>Çin</span></div>
-        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/></svg><b>SVO</b><span>Rusya</span></div>
+        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon fill="#fff" points="16.6,10 19.6,9 19.6,12 17.8,9.4 17.8,10.6"/></svg><b>IST</b><span>Boğaziçi / İTÜ</span></div>
+        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="3" width="30" height="1.6"/><rect y="6.2" width="30" height="1.6"/><rect y="9.4" width="30" height="1.6"/><rect y="12.6" width="30" height="1.6"/><rect y="15.8" width="30" height="1.6"/></g><rect width="13" height="10.6" fill="#3C3B6E"/></svg><b>BOS</b><span>MIT</span></div>
+        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="3" width="30" height="1.6"/><rect y="6.2" width="30" height="1.6"/><rect y="9.4" width="30" height="1.6"/><rect y="12.6" width="30" height="1.6"/><rect y="15.8" width="30" height="1.6"/></g><rect width="13" height="10.6" fill="#3C3B6E"/></svg><b>LAS</b><span>Black Hat sahnesi</span></div>
+        <div class="city"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="3" width="30" height="1.6"/><rect y="6.2" width="30" height="1.6"/><rect y="9.4" width="30" height="1.6"/><rect y="12.6" width="30" height="1.6"/><rect y="15.8" width="30" height="1.6"/></g><rect width="13" height="10.6" fill="#3C3B6E"/></svg><b>SFO</b><span>AI Red Team</span></div>
       </div>
     </div>
     <div>
       <span class="label">İstediğim hayat, kendi sözlerimle</span>
       <ul class="words" style="margin-top:8px">
-        <li>İspanya, ABD, Çin, Rusya. Dünyayı turist gibi değil, oralarda yaşayıp çalışarak görmek.</li>
+        <li>Dünyayı turist gibi değil, istediğim yerde yaşayıp çalışarak görmek.</li>
         <li>AI Red Teamer olmak: yapay zekâ sistemlerindeki açıkları kötü niyetlilerden önce bulan kişi olmak.</li>
         <li>Pazartesileri sevmek. Özgürlüğümü, becerimle kazanmak.</li>
         <li>Planlı ama esnek. Ne hayattan kopmak ne de robot olmak.</li>
