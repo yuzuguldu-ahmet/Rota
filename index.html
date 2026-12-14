@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ahmet'in Rotası</title>
-<meta name="theme-color" content="#0B1322">
+<meta name="theme-color" content="#0A0E17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: one narrow column like a boarding pass; sticky tab bar; departure-board type for headings */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -179,6 +179,86 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 @media (max-width:420px){.tabs button{font-size:12.5px;padding:10px 1px}.flash-word{font-size:36px}}
 @media (max-width:420px){.route{font-size:28px}.route .plane{width:40px}.now-title{font-size:32px}.hero-quote{font-size:36px}.blk{grid-template-columns:84px 4px minmax(0,1fr);gap:10px}.blk .t{font-size:11px}.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+/* ===== v3: modern + renkli + terminal ===== */
+:root{--display:"Space Grotesk","Segoe UI",sans-serif;
+  --bg:#F3F5FA;--surface:#FFFFFF;--ink:#0D1321;--muted:#5B6478;--line:#E1E5EE;
+  --accent:#0E9F6E;--accent-strong:#12B981;--accent-bg:#DCFCEB;--term:#0E9F6E;
+  --okul:#3B82F6;--calisma:#8B5CF6;--serbest:#F59E0B;--kisisel:#94A3B8;--uyku:#475569;
+  --g1:#6366F1;--g2:#06B6D4;--g3:#12B981}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0E17;--surface:#121826;--ink:#E8EDF7;--muted:#8D97AD;--line:#222B3D;
+  --accent:#39FF88;--accent-strong:#22E37A;--accent-bg:#0E2A1C;--term:#39FF88;
+  --okul:#60A5FA;--calisma:#A78BFA;--serbest:#FBBF24;--kisisel:#7C879C;--uyku:#5B6B8C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0E17;--surface:#121826;--ink:#E8EDF7;--muted:#8D97AD;--line:#222B3D;
+  --accent:#39FF88;--accent-strong:#22E37A;--accent-bg:#0E2A1C;--term:#39FF88;
+  --okul:#60A5FA;--calisma:#A78BFA;--serbest:#FBBF24;--kisisel:#7C879C;--uyku:#5B6B8C;color-scheme:dark}
+h1,h2,h3{text-transform:none;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:700}h3{font-size:18px;font-weight:700}
+.label{color:var(--term);letter-spacing:.06em}
+.label::before{content:"> ";opacity:.7}
+.card{border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(13,19,33,.04)}
+.tabs{overflow-x:auto;scrollbar-width:none;gap:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:10px 10px}
+.tabs button[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--accent-strong);color:var(--ink)}
+/* terminal pencere */
+.pass{border:0;background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));color:#fff;border-radius:20px;box-shadow:0 10px 30px -12px rgba(99,102,241,.55)}
+.pass .label{color:rgba(255,255,255,.85)}
+.pass-top{align-items:center;padding:12px 16px;background:rgba(0,0,0,.18)}
+.tbar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px}
+.tbar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.tbar i:nth-child(1){background:#FF5F57}.tbar i:nth-child(2){background:#FEBC2E}.tbar i:nth-child(3){background:#28C840}
+.tbar span{margin-left:6px;opacity:.95}
+.pass-meta{padding:14px 16px 12px}
+.pass-meta div b{font-family:var(--mono);color:#fff}
+.perf{border-top:1px solid rgba(255,255,255,.25)}.perf::before,.perf::after{display:none}
+.now{padding:14px 16px 18px}
+.now-time{color:rgba(255,255,255,.85)}
+.now-title{font-family:var(--display);text-transform:none;font-size:38px;font-weight:700;letter-spacing:-.02em}
+.now-title::after{content:"_";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.now-detail{color:rgba(255,255,255,.9)}
+.pass .bar{background:rgba(255,255,255,.25)}.pass .bar i{background:#fff}
+.pass .next{color:rgba(255,255,255,.85)}.pass .next b{color:#fff}
+.pass .star{color:#fff}
+.quote{font-family:var(--mono);font-size:16px;font-weight:500;line-height:1.5;border-left:3px solid var(--accent-strong);color:var(--ink)}
+.quote::before{content:"$ echo ";color:var(--term)}
+.chain-n,.stat b,.city b,.hero-quote{font-family:var(--display);text-transform:none}
+.chain-n{color:var(--term)}
+.blk.cur{background:var(--accent-bg)}
+.star{color:var(--accent)}
+.btn.accent,.pill,.here-tag{color:#0A0E17}
+/* XP */
+.xp{display:grid;gap:10px}
+.xp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.xp-lvl{font-family:var(--display);font-weight:700;font-size:26px}
+.xp-lvl em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.xp-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.xp-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+.xp-src{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted)}
+.xp-src span{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+/* geri sayım */
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.cd div{border-radius:12px;padding:12px;background:var(--bg);border:1px solid var(--line)}
+.cd b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;color:var(--term);line-height:1.1}
+.cd span{font-size:13px;color:var(--muted)}
+.cd small{display:block;font-size:12px;color:var(--muted)}
+/* hack */
+.hk-sec{display:grid;gap:2px}
+.hk{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.hk:first-child{border-top:0}
+.hk input{appearance:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:7px;flex:none;margin:0;cursor:pointer;display:grid;place-items:center}
+.hk input:checked{background:var(--accent-strong);border-color:var(--accent-strong)}
+.hk input:checked::after{content:"";width:6px;height:11px;border:solid #0A0E17;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.hk .nm{flex:1;min-width:0}
+.hk .nm small{display:block;color:var(--muted);font-size:12.5px}
+.hk .xpt{font-family:var(--mono);font-size:12px;color:var(--term)}
+.hk-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.hk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.hk-form{grid-template-columns:minmax(0,1fr) auto}.hk-form .btn{grid-column:1/-1}.now-title{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.now-title::after{animation:none}}
+
 </style>
 
 
@@ -188,6 +268,7 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
   <nav class="tabs" role="tablist" aria-label="Bölümler">
     <button role="tab" id="tab-bugun" data-tab="bugun" aria-selected="true">Bugün</button>
     <button role="tab" id="tab-program" data-tab="program" aria-selected="false">Program</button>
+    <button role="tab" id="tab-hack" data-tab="hack" aria-selected="false">Hack</button>
     <button role="tab" id="tab-kelime" data-tab="kelime" aria-selected="false">Kelime</button>
     <button role="tab" id="tab-hafta" data-tab="hafta" aria-selected="false">Hafta</button>
     <button role="tab" id="tab-rota" data-tab="rota" aria-selected="false">Rota</button>
@@ -197,12 +278,12 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
   <section id="v-bugun" role="tabpanel" aria-labelledby="tab-bugun">
     <div class="pass">
       <div class="pass-top">
-        <div class="route" aria-label="Eskişehir'den özgürlüğe">AOE<span class="plane"></span>ÖZGÜR</div>
+        <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>ahmet@rota:~$ ./bugun</span></div>
         <div class="label" id="dateLabel"></div>
       </div>
       <div class="pass-meta">
-        <div><span class="label">Yolcu</span><b>AHMET Y.</b></div>
-        <div><span class="label">Kapı</span><b>1 · LİSE</b></div>
+        <div><span class="label">Kullanıcı</span><b>ahmet</b></div>
+        <div><span class="label">Seviye</span><b id="lvlMeta">LVL 1</b></div>
         <div><span class="label">Saat</span><b id="clock">--:--</b></div>
       </div>
       <div class="perf"></div>
@@ -218,6 +299,18 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 
     <p class="quote" id="dailyLine"></p>
 
+    <div class="card xp">
+      <div class="xp-top"><div class="xp-lvl" id="xpLvl"></div><span class="mono" id="xpNum"></span></div>
+      <div class="xp-bar" aria-hidden="true"><i id="xpBar" style="width:0"></i></div>
+      <div class="status" id="xpNext"></div>
+      <div class="xp-src" id="xpSrc"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-head"><h3>Geri sayım</h3><span class="label">Hedeflere kalan gün</span></div>
+      <div class="cd" id="countdown"></div>
+    </div>
+
     <div class="card">
       <div class="row-head"><h3>Bugünün kartı</h3><span class="status" id="saveStatus"></span></div>
       <div id="checklist"></div>
@@ -232,6 +325,27 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
       </div>
       <p class="status" style="margin:12px 0 0">Bir gün, kartındaki her şey işaretlenince zincire eklenir. Pazar dinlenme günü: tamamlarsan sayılır, tamamlamazsan zinciri kırmaz. Yorgun günde atlama, küçült: 10 dakika da sayılır.</p>
     </div>
+  </section>
+
+  <section id="v-hack" role="tabpanel" aria-labelledby="tab-hack" hidden>
+    <div>
+      <span class="label">Hacking ilerlemesi</span>
+      <h2 style="margin-top:4px">AI Red Teamer yolunda</h2>
+    </div>
+    <div class="hk-stats" id="hkStats"></div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Yeni ekle</h3>
+      <form class="hk-form" id="hkForm" autocomplete="off">
+        <input type="text" id="hk-name" placeholder="ör. Pickle Rick" aria-label="Ad" required>
+        <select id="hk-type" aria-label="Tür"><option value="thm">TryHackMe</option><option value="py">Python aracı</option><option value="ctf">CTF</option></select>
+        <button class="btn accent" type="submit">Ekle</button>
+      </form>
+      <span class="status" id="hkStatus"></span>
+    </div>
+    <div class="card"><div class="row-head"><h3>TryHackMe odaları</h3><span class="label" id="hkc-thm"></span></div><div class="hk-sec" id="hk-thm"></div></div>
+    <div class="card"><div class="row-head"><h3>Python hacking araçları</h3><span class="label" id="hkc-py"></span></div><div class="hk-sec" id="hk-py"></div></div>
+    <div class="card"><div class="row-head"><h3>CTF yarışmaları</h3><span class="label" id="hkc-ctf"></span></div><div class="hk-sec" id="hk-ctf"></div></div>
+    <p class="status" style="margin:0">Kural: Sadece kendi bilgisayarın, TryHackMe ve izinli hedefler. Her bitirdiğin odanın çözüm yazısını sakla.</p>
   </section>
 
   <section id="v-kelime" role="tabpanel" aria-labelledby="tab-kelime" hidden>
@@ -445,12 +559,12 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const starify=s=>esc(s).replace('★','<span class="star">★</span>');
 
-  const state={days:{},goals:{},words:{},weeks:{},progDay:new Date().getDay(),mode:'local',test:null,pendingDel:null};
+  const state={days:{},goals:{},words:{},weeks:{},hack:null,progDay:new Date().getDay(),mode:'local',test:null,pendingDel:null};
   let db=null;
   const pend=new Set();
 
-  try{const raw=localStorage.getItem('rota-v1');if(raw){const o=JSON.parse(raw);state.days=o.days||{};state.goals=o.goals||{};state.words=o.words||{};state.weeks=o.weeks||{}}}catch(e){}
-  function lsSave(){try{localStorage.setItem('rota-v1',JSON.stringify({days:state.days,goals:state.goals,words:state.words,weeks:state.weeks}))}catch(e){}}
+  try{const raw=localStorage.getItem('rota-v1');if(raw){const o=JSON.parse(raw);state.days=o.days||{};state.goals=o.goals||{};state.words=o.words||{};state.weeks=o.weeks||{};state.hack=o.hack||null}}catch(e){}
+  function lsSave(){try{localStorage.setItem('rota-v1',JSON.stringify({days:state.days,goals:state.goals,words:state.words,weeks:state.weeks,hack:state.hack}))}catch(e){}}
   const parseKey=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
   const todayKey=()=>keyOf(new Date());
   function mondayOf(dt){const x=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),12);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
@@ -538,7 +652,7 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
     queue=queue.then(()=>db.doc('days/'+key).set(body)).then(()=>setStatus('Kaydedildi')).catch(()=>setStatus('Kaydedilemedi, bu cihazda tutuluyor'));
   }
   function saveGoals(){
-    lsSave();
+    lsSave();if(typeof renderXP==='function')renderXP();
     if(!db){setStatus('Bu cihazda saklandı');return}
     setStatus('Kaydediliyor…');
     const body={done:Object.assign({},state.goals),updated:Date.now()};
@@ -550,7 +664,7 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
     if(!!(day.checks||{})[k]===val)return;
     const checks=Object.assign({},day.checks);checks[k]=val;state.days[key]={checks};
     const f=document.activeElement&&document.activeElement.id;
-    saveDay(key);renderChecklist();renderChain();renderWeek();
+    saveDay(key);renderChecklist();renderChain();renderWeek();renderXP();
     if(f&&f.indexOf('c-')===0&&$(f))$(f).focus();
   }
   function maybeSundayPlan(){
@@ -561,7 +675,7 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 
   /* ---------- kelime defteri ---------- */
   function saveWord(id){
-    lsSave();
+    lsSave();if(typeof renderXP==='function')renderXP();
     if(!db){$('wordStatus').textContent='Bu cihazda saklandı';return}
     pend.add(id);
     const w=state.words[id];
@@ -672,14 +786,90 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
     if(sc){const wk=keyOf(mondayOf(new Date()));state.weeks[wk]=Object.assign({},state.weeks[wk],{puan:Number(sc.dataset.score)});saveWeek();renderWeek()}
   });
 
-  const TABS=['bugun','program','kelime','hafta','rota','neden'];
+
+  /* ---------- hack ilerlemesi ---------- */
+  const HK_DEFAULT={
+    t1:{t:'thm',n:'Blue',d:true,at:'2026-12-07'},
+    p1:{t:'py',n:'1. Port tarayıcı (liste, for, if)',d:true,at:'2026-12-14'},
+    p2:{t:'py',n:'2. Gelişmiş port tarayıcı (input, range)',d:false},
+    p3:{t:'py',n:'3. Wordlist okuyucu (dosya, len)',d:false},
+    p4:{t:'py',n:'4. Şifre gücü test aracı (fonksiyonlar)',d:false},
+    p5:{t:'py',n:'5. Hash kırıcı (hashlib, while)',d:false},
+    p6:{t:'py',n:'6. Gizli sayfa bulucu (requests)',d:false},
+    p7:{t:'py',n:'7. Log analizcisi (sözlükler)',d:false}
+  };
+  if(!state.hack)state.hack=JSON.parse(JSON.stringify(HK_DEFAULT));
+  const HK_XP={thm:50,py:60,ctf:100};
+  const HK_NAME={thm:'TryHackMe',py:'Python',ctf:'CTF'};
+  function saveHack(){
+    lsSave();renderXP();
+    if(!db){$('hkStatus').textContent='Bu cihazda saklandı';return}
+    $('hkStatus').textContent='Kaydediliyor…';
+    queue=queue.then(()=>db.doc('hack/liste').set({items:JSON.parse(JSON.stringify(state.hack)),updated:Date.now()})).then(()=>{$('hkStatus').textContent='Kaydedildi'}).catch(()=>{$('hkStatus').textContent='Kaydedilemedi, bu cihazda tutuluyor'});
+  }
+  function renderHack(){
+    const all=Object.entries(state.hack);
+    ['thm','py','ctf'].forEach(t=>{
+      const L=all.filter(([,v])=>v.t===t);
+      $('hkc-'+t).textContent=L.filter(([,v])=>v.d).length+' / '+L.length;
+      $('hk-'+t).innerHTML=L.length?L.map(([id,v])=>'<label class="hk"><input type="checkbox" data-hk="'+esc(id)+'"'+(v.d?' checked':'')+'><span class="nm">'+esc(v.n)+(v.d&&v.at?'<small>'+esc(v.at)+' tamamlandı</small>':'')+'</span><span class="xpt">+'+HK_XP[t]+' XP</span></label>').join(''):'<p class="empty">Henüz yok. Yukarıdan ekle.</p>';
+    });
+    const done=t=>all.filter(([,v])=>v.t===t&&v.d).length;
+    $('hkStats').innerHTML=['thm','py','ctf'].map(t=>'<div class="stat"><b class="mono">'+done(t)+'</b><span>'+HK_NAME[t]+'</span></div>').join('');
+  }
+  document.addEventListener('change',e=>{
+    const id=e.target.dataset&&e.target.dataset.hk;if(!id||!state.hack[id])return;
+    const v=Object.assign({},state.hack[id],{d:e.target.checked});
+    if(e.target.checked)v.at=todayKey();else delete v.at;
+    state.hack=Object.assign({},state.hack,{[id]:v});saveHack();renderHack();
+  });
+  $('hkForm').addEventListener('submit',e=>{
+    e.preventDefault();const n=$('hk-name').value.trim();if(!n)return;
+    const id='h'+Date.now().toString(36);
+    state.hack=Object.assign({},state.hack,{[id]:{t:$('hk-type').value,n,d:false}});
+    $('hk-name').value='';saveHack();renderHack();
+  });
+
+  /* ---------- XP ve seviye ---------- */
+  const RANKS=[[1,'Script Kiddie'],[3,'Junior Hacker'],[5,'Pentester'],[8,'Red Teamer'],[11,'AI Red Teamer']];
+  const lvlXP=l=>50*(l-1)*(l-1);
+  function calcXP(){
+    let checks=0,full=0;
+    Object.keys(state.days).forEach(k=>{const c=(state.days[k]||{}).checks||{};checks+=Object.values(c).filter(Boolean).length;if(dayDone(k))full++});
+    const words=Object.keys(state.words).length;
+    const hk=Object.values(state.hack||{}).filter(v=>v.d).reduce((a,v)=>a+(HK_XP[v.t]||0),0);
+    const goals=Object.values(state.goals).filter(Boolean).length;
+    const src=[['Kart maddesi',checks*10],['Tam gün',full*25],['Kelime',words*5],['Hacking',hk],['Hedef',goals*30]];
+    return {xp:src.reduce((a,s)=>a+s[1],0),src};
+  }
+  function renderXP(){
+    const {xp,src}=calcXP();
+    let l=1;while(lvlXP(l+1)<=xp)l++;
+    const rank=RANKS.filter(r=>r[0]<=l).pop()[1];
+    const a=lvlXP(l),b=lvlXP(l+1);
+    $('xpLvl').innerHTML='LVL '+l+' · <em>'+rank+'</em>';
+    $('xpNum').textContent=xp+' XP';
+    $('xpBar').style.width=Math.round((xp-a)/(b-a)*100)+'%';
+    $('xpNext').textContent='Sonraki seviyeye '+(b-xp)+' XP';
+    $('xpSrc').innerHTML=src.filter(s=>s[1]>0).map(s=>'<span>'+s[0]+' +'+s[1]+'</span>').join('');
+    $('lvlMeta').textContent='LVL '+l;
+  }
+
+  /* ---------- geri sayım ---------- */
+  const TARGETS=[['2027-03-15','İngilizce B1 testi','Mart 2027'],['2027-09-01','İngilizce B2','Eylül 2027'],['2029-11-01','MIT erken başvuru','Kasım 2029'],['2030-06-15','YKS','Haziran 2030 (tahmini)']];
+  function renderCountdown(){
+    const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    $('countdown').innerHTML=TARGETS.map(([d,n,w])=>{const p=d.split('-').map(Number);const days=Math.round((new Date(p[0],p[1]-1,p[2])-today)/864e5);return '<div><b>'+(days>0?days:0)+'</b><span>gün · '+esc(n)+'</span><small>'+esc(w)+'</small></div>'}).join('');
+  }
+
+  const TABS=['bugun','program','hack','kelime','hafta','rota','neden'];
   function show(tab){
     if(!TABS.includes(tab))tab='bugun';
     TABS.forEach(t=>{$('v-'+t).hidden=t!==tab;$('tab-'+t).setAttribute('aria-selected',String(t===tab))});
     try{history.replaceState(null,'','#'+tab)}catch(e){}
   }
 
-  function renderAll(){renderNow();renderChecklist();renderChain();renderProgram();renderRota();renderWords();renderTest();renderWeek()}
+  function renderAll(){renderNow();renderChecklist();renderChain();renderProgram();renderRota();renderWords();renderTest();renderWeek();renderHack();renderXP();renderCountdown()}
   renderAll();
   show((location.hash||'').slice(1));
   setStatus('');
