@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B1322",
-  "theme_color": "#0B1322",
+  "background_color": "#101735",
+  "theme_color": "#101735",
   "lang": "tr",
   "description": "Günlük program, yol haritası ve motivasyon.",
   "icons": [
