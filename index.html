@@ -271,6 +271,12 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
 .tl em{font-style:normal;font-family:var(--mono);font-size:11px;color:#0A0E17;background:var(--accent-strong);border-radius:5px;padding:1px 6px;justify-self:start;margin-top:4px}
 @media (max-width:600px){.tl{grid-template-columns:1fr;gap:14px}.tl::before{left:11px;right:auto;top:8px;bottom:8px;width:3px;height:auto;background:linear-gradient(180deg,var(--g1),var(--g2),var(--g3))}
 .tl li{padding:0 0 0 38px}.tl li::before{position:absolute;left:1px;top:2px;margin:0}.tl .y{position:static}}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.defs{display:grid;gap:6px}
+.defs button{text-align:start;font:14px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.defs button[aria-pressed="true"]{border-color:var(--accent-strong);box-shadow:inset 3px 0 0 var(--accent-strong)}
+.defs button i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--term);margin-inline-end:6px}
+.defs p{margin:0;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.now-title::after{animation:none}}
 
 </style>
@@ -370,11 +376,13 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     <div class="card">
       <h3 style="margin-bottom:12px">Yeni kelime</h3>
       <form class="form" id="wordForm" autocomplete="off">
-        <div class="field"><label for="nw-word">Kelime (İngilizce)</label><input type="text" id="nw-word" placeholder="ör. journey" required></div>
-        <div class="field"><label for="nw-mean">Türkçe anlamı</label><input type="text" id="nw-mean" placeholder="ör. yolculuk" required></div>
+        <div class="field"><label for="nw-word">Kelime (İngilizce)</label><div class="lk"><input type="text" id="nw-word" placeholder="ör. inn" required autocapitalize="off" spellcheck="false"><button type="button" class="btn ghost" id="nw-look">Sözlükte bul</button></div></div>
+        <div class="defs" id="nw-defs" aria-live="polite"></div>
+        <div class="field"><label for="nw-mean">Anlamı (İngilizce tanım)</label><input type="text" id="nw-mean" placeholder="Sözlükten gelir, istersen kendin yaz" required></div>
         <div class="field"><label for="nw-sent">Geçtiği cümle</label><input type="text" id="nw-sent" placeholder="ör. The journey to Madrid took three hours."></div>
         <button class="btn" type="submit" id="nw-add">Deftere ekle</button>
         <span class="status" id="wordStatus"></span>
+        <span class="status" style="font-size:12px">Tanımlar: Wiktionary (dictionaryapi.dev)</span>
       </form>
     </div>
     <div class="card">
@@ -706,14 +714,14 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   }
   function renderTest(){
     const isSun=new Date().getDay()===0;
-    $('testBadge').innerHTML=isSun?'<span class="pill">BUGÜN TEST GÜNÜ</span>':'';
-    const n=Object.keys(state.words).length,T=state.test;
+    $('testBadge').innerHTML=isSun?'<span class="pill">BUGÜN QUIZ GÜNÜ</span>':'';
+    const n=Object.keys(state.words).length,T=state.test,wk=weekWords().length;
     if(!T){
-      $('testArea').innerHTML=n<3?'<p class="empty">Test için en az 3 kelime ekle. Şu an '+n+' kelimen var.</p>':'<p style="margin:0 0 12px">Kelimeyi görürsün, anlamını hatırlamaya çalışırsın, sonra kendin kontrol edersin. En az bildiğin kelimeler önce gelir.</p><button type="button" class="btn accent" data-test="start">Teste başla ('+Math.min(10,n)+' kelime)</button>';
+      $('testArea').innerHTML=n<3?'<p class="empty">Test için en az 3 kelime ekle. Şu an '+n+' kelimen var.</p>':'<p style="margin:0 0 12px">Kelimeyi görürsün, anlamını hatırlamaya çalışırsın, sonra kendin kontrol edersin.</p><div class="btn-row">'+(wk?'<button type="button" class="btn accent" data-test="weekly">Haftalık quiz ('+Math.min(30,wk)+' kelime)</button>':'')+'<button type="button" class="btn'+(wk?' ghost':' accent')+'" data-test="start">Karışık test ('+Math.min(10,n)+')</button></div><p class="status" style="margin:10px 0 0">Haftalık quiz: bu haftanın ve geçen haftanın kelimeleri. Her pazar 11:00.</p>';
       return;
     }
     if(T.i>=T.ids.length){
-      $('testArea').innerHTML='<div class="flash"><span class="label">Sonuç</span><div class="flash-word mono">'+T.right+' / '+T.ids.length+'</div><div>'+(T.right===T.ids.length?'Obaaa, hepsini bildin!':T.right>=T.ids.length/2?'Güzel gidiyor. Bilmediklerin bir dahaki testte önce gelecek.':'Abov, biraz tekrar lazım. Bilmediklerin bir dahaki testte önce gelecek.')+'</div></div><div class="btn-row" style="margin-top:12px"><button type="button" class="btn ghost" data-test="close">Kapat</button><button type="button" class="btn accent" data-test="start">Yeniden test</button></div>';
+      $('testArea').innerHTML='<div class="flash"><span class="label">'+(T.weekly?'Haftalık quiz sonucu':'Sonuç')+'</span><div class="flash-word mono">'+T.right+' / '+T.ids.length+'</div><div>'+(T.right===T.ids.length?'Obaaa, hepsini bildin!':T.right>=T.ids.length/2?'Güzel gidiyor. Bilmediklerin bir dahaki testte önce gelecek.':'Abov, biraz tekrar lazım. Bilmediklerin bir dahaki testte önce gelecek.')+'</div></div><div class="btn-row" style="margin-top:12px"><button type="button" class="btn ghost" data-test="close">Kapat</button><button type="button" class="btn accent" data-test="'+(T.weekly?'weekly':'start')+'">Yeniden</button></div>';
       return;
     }
     const w=state.words[T.ids[T.i]]||{w:'?',m:'',s:''};
@@ -732,6 +740,38 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     if(T.i>=T.ids.length){setCheck('kelimetest',true);maybeSundayPlan()}
     renderTest();renderWords();
   }
+  /* sözlük: dictionaryapi.dev (Wiktionary) */
+  let lookTok=0;
+  async function lookUp(){
+    const w=$('nw-word').value.trim().toLowerCase();const box=$('nw-defs');
+    if(!/^[a-z][a-z' -]{0,40}$/.test(w)){box.innerHTML=w?'<p>Sadece İngilizce harflerle yaz.</p>':'';return}
+    const tok=++lookTok;box.innerHTML='<p>Sözlükte aranıyor…</p>';
+    try{
+      const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
+      if(tok!==lookTok)return;
+      if(r.status===404){box.innerHTML='<p>Sözlükte bulunamadı. Anlamını kendin yaz.</p>';return}
+      if(!r.ok)throw new Error(r.status);
+      const data=await r.json();const defs=[];
+      (Array.isArray(data)?data:[]).forEach(en=>(en.meanings||[]).forEach(m=>(m.definitions||[]).forEach(d=>{if(d.definition&&defs.length<3)defs.push({p:m.partOfSpeech||'',d:d.definition,e:d.example||''})})));
+      if(tok!==lookTok)return;
+      if(!defs.length){box.innerHTML='<p>Tanım bulunamadı. Anlamını kendin yaz.</p>';return}
+      box.innerHTML='<p>Doğru anlamı seç:</p>'+defs.map((x,i)=>'<button type="button" data-def="'+i+'" aria-pressed="'+(i===0)+'"><i>'+esc(x.p)+'</i>'+esc(x.d)+'</button>').join('');
+      box._defs=defs;$('nw-mean').value=defs[0].d;
+    }catch(e){if(tok===lookTok)box.innerHTML='<p>Sözlüğe ulaşılamadı (internet?). Anlamını kendin yaz.</p>'}
+  }
+  $('nw-look').addEventListener('click',lookUp);
+  $('nw-word').addEventListener('change',()=>{if(!$('nw-mean').value.trim()||$('nw-defs')._defs)lookUp()});
+  $('nw-defs').addEventListener('click',e=>{const b=e.target.closest('[data-def]');if(!b)return;const box=$('nw-defs');const x=(box._defs||[])[+b.dataset.def];if(!x)return;$('nw-mean').value=x.d;box.querySelectorAll('[data-def]').forEach(y=>y.setAttribute('aria-pressed',String(y===b)))});
+  function weekWords(){
+    const m=mondayOf(new Date());const prev=new Date(m);prev.setDate(prev.getDate()-7);const from=keyOf(prev);
+    return Object.keys(state.words).filter(id=>(state.words[id].day||'')>=from);
+  }
+  function startWeekly(){
+    const ids=weekWords().sort(()=>Math.random()-.5);
+    if(!ids.length)return;
+    state.test={ids:ids.slice(0,30),i:0,shown:false,right:0,weekly:true};renderTest();
+  }
+
   $('wordForm').addEventListener('submit',e=>{
     e.preventDefault();
     const w=$('nw-word').value.trim(),m=$('nw-mean').value.trim(),s=$('nw-sent').value.trim();
@@ -739,7 +779,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     state.words[id]={w,m,s,t:Date.now(),day:todayKey(),known:0};
     saveWord(id);
-    $('nw-word').value='';$('nw-mean').value='';$('nw-sent').value='';$('nw-word').focus();
+    $('nw-word').value='';$('nw-mean').value='';$('nw-sent').value='';$('nw-defs').innerHTML='';$('nw-defs')._defs=null;$('nw-word').focus();
     $('wordStatus').textContent='"'+w+'" deftere eklendi';
     const d=new Date().getDay();if(d>=1&&d<=5)setCheck('kelime',true);
     renderWords();renderTest();renderWeek();
@@ -795,7 +835,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     const b=e.target.closest('[data-d]');if(b){state.progDay=Number(b.dataset.d);renderProgram()}
     const tb=e.target.closest('[data-tab]');if(tb)show(tb.dataset.tab);
     const tt=e.target.closest('[data-test]');
-    if(tt){const a=tt.dataset.test;if(a==='start')startTest();else if(a==='show'){state.test.shown=true;renderTest()}else if(a==='yes')answer(true);else if(a==='no')answer(false);else if(a==='close'){state.test=null;renderTest()}}
+    if(tt){const a=tt.dataset.test;if(a==='start')startTest();else if(a==='weekly')startWeekly();else if(a==='show'){state.test.shown=true;renderTest()}else if(a==='yes')answer(true);else if(a==='no')answer(false);else if(a==='close'){state.test=null;renderTest()}}
     const dl=e.target.closest('[data-del]');
     if(dl){const id=dl.dataset.del;if(state.pendingDel===id){delete state.words[id];state.pendingDel=null;saveWord(id);renderTest();renderWeek()}else{state.pendingDel=id}renderWords()}
     else if(state.pendingDel){state.pendingDel=null;renderWords()}
