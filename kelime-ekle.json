@@ -1,0 +1,21 @@
+[
+  {"id":"k1215-inn","w":"inn","m":"A small hotel or pub where travellers can eat, drink and stay the night.","s":"Jim's mother kept an inn by the sea.","day":"2026-12-15"},
+  {"id":"k1215-shout","w":"shout","m":"To say something in a very loud voice.","s":"The old captain began to shout at everyone.","day":"2026-12-15"},
+  {"id":"k1215-pe","w":"physical education (PE)","m":"A school subject where students do sports and exercise.","s":"We have PE on Fridays.","day":"2026-12-15"},
+  {"id":"k1215-fee","w":"fee","m":"An amount of money you pay for a service.","s":"The plan has a fixed monthly fee.","day":"2026-12-15"},
+  {"id":"k1215-fixed","w":"fixed","m":"Not changing; staying the same.","s":"You pay a fixed fee every month.","day":"2026-12-15"},
+  {"id":"k1215-cost","w":"cost","m":"The amount of money you need to pay for something.","s":"Each text message has a small cost.","day":"2026-12-15"},
+  {"id":"k1215-bill","w":"bill","m":"A paper or message that tells you how much money you must pay.","s":"In a month with 50 texts, the bill was $30.","day":"2026-12-15"},
+  {"id":"k1215-charge","w":"charge","m":"To ask someone to pay a price for something.","s":"The company charges a fee for each text.","day":"2026-12-15"},
+  {"id":"k1215-plane","w":"plane (xy-plane)","m":"In maths: a flat surface with an x-axis and a y-axis where you draw graphs.","s":"A line in the xy-plane passes through (2, 5).","day":"2026-12-15"},
+  {"id":"k1215-passthrough","w":"pass through","m":"To go through a place or a point.","s":"The line passes through the point (6, 13).","day":"2026-12-15"},
+  {"id":"k1215-intercept","w":"y-intercept","m":"The point where a line crosses the y-axis (where x = 0).","s":"What is the y-intercept of the line?","day":"2026-12-15"},
+  {"id":"k1215-likely","w":"most likely","m":"Almost certainly; the thing that is most probably true.","s":"What is the most likely operating system?","day":"2026-12-15"},
+  {"id":"k1215-os","w":"operating system","m":"The main software that runs a computer, like Windows, Linux or Ubuntu.","s":"The machine is running Ubuntu Linux.","day":"2026-12-15"},
+  {"id":"k1215-verbose","w":"verbose","m":"Using or showing more words or details than usual.","s":"Use -v to run nmap in verbose mode.","day":"2026-12-15"},
+  {"id":"k1215-saleprice","w":"sale price","m":"The lower price of something when it is on sale.","s":"What is the sale price of the jacket?","day":"2026-12-15"},
+  {"id":"k1215-equation","w":"equation","m":"A maths statement that says two things are equal, like 3x + 7 = 22.","s":"Solve the equation for x.","day":"2026-12-15"},
+  {"id":"k1215-system","w":"system of equations","m":"Two or more equations that you solve together.","s":"The system of equations has no solution.","day":"2026-12-15"},
+  {"id":"k1215-constant","w":"constant","m":"In maths: a number that does not change.","s":"In the system below, k is a constant.","day":"2026-12-15"},
+  {"id":"k1215-solution","w":"solution","m":"The answer to a problem or an equation.","s":"For what value of k is there no solution?","day":"2026-12-15"}
+]

@@ -1071,6 +1071,25 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   let lastKey=keyOf(new Date());
   setInterval(()=>{const k=keyOf(new Date());if(k!==lastKey){lastKey=k;state.progDay=new Date().getDay();renderAll()}},60000);
 
+  /* ---------- Claude'un eklediği kelimeler (kelime-ekle.json) ---------- */
+  (async()=>{
+    try{
+      const r=await fetch('kelime-ekle.json',{cache:'no-store'});if(!r.ok)return;
+      const list=await r.json();if(!Array.isArray(list))return;
+      let done=[];try{done=JSON.parse(localStorage.getItem('rota-imp')||'[]')}catch(e){}
+      const have=new Set(Object.values(state.words).map(x=>String(x.w||'').trim().toLowerCase()));
+      let added=0;const now=Date.now();
+      list.forEach((it,i)=>{
+        if(!it||!it.id||!it.w||done.includes(it.id))return;done.push(it.id);
+        const key=String(it.w).trim().toLowerCase();if(have.has(key))return;have.add(key);
+        const id='c'+it.id;state.words[id]={w:String(it.w),m:String(it.m||''),s:String(it.s||''),t:now-i,day:it.day||todayKey(),known:0};
+        added++;if(db)saveWord(id);
+      });
+      try{localStorage.setItem('rota-imp',JSON.stringify(done))}catch(e){}
+      if(added){lsSave();renderWords();if(!state.test)renderTest();renderXP();if($('wordStatus'))$('wordStatus').textContent=added+' yeni kelime eklendi'}
+    }catch(e){}
+  })();
+
   if(window.claude&&window.claude.use){
     window.claude.use('db').then(h=>{
       if(!h)return;db=h;state.mode='db';
