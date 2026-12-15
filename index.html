@@ -142,7 +142,7 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn-row .btn{flex:1;min-width:120px}
 .flash{border:2px solid var(--accent-strong);border-radius:12px;padding:22px 16px;text-align:center;display:grid;gap:10px;background:var(--surface)}
-.flash-word{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;word-break:break-word}
+.flash-word{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .flash-mean{font-size:18px;font-weight:600}
 .flash-sent{color:var(--muted);font-style:italic}
 .pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;border-radius:5px;padding:2px 7px;background:var(--accent-strong);color:#14213A}
@@ -198,6 +198,14 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 .tq-fb.bad{background:rgba(229,72,77,.12);border:1px solid #E5484D}
 .tq-fb code{font-family:var(--mono);font-size:13px;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:4px}
 .tq-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.tt-wrap{overflow-x:auto;margin:0 -4px}
+.tt{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px;table-layout:fixed}
+.tt th{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);padding:4px 2px;text-align:center}
+.tt th.today{color:var(--term)}
+.tt td{background:var(--bg,transparent);border:1px solid var(--line);border-radius:6px;padding:7px 2px;text-align:center;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tt td.tm{border:0;font-family:var(--mono);font-size:10.5px;color:var(--muted);padding:7px 0;width:38px}
+.tt td.today{border-color:var(--term);background:var(--accent-bg)}
+.tt td.cur{background:var(--accent-strong);border-color:var(--accent-strong);color:#0A0E17;font-weight:700}
 /* ===== v3: modern + renkli + terminal ===== */
 :root{--display:"Space Grotesk","Segoe UI",sans-serif;
   --bg:#F3F5FA;--surface:#FFFFFF;--ink:#0D1321;--muted:#5B6478;--line:#E1E5EE;
@@ -442,6 +450,10 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   </section>
 
   <section id="v-program" role="tabpanel" aria-labelledby="tab-program" hidden>
+    <div class="card">
+      <div class="row-head"><h3>Ders programı</h3><span class="label" id="ttNow"></span></div>
+      <div class="tt-wrap"><table class="tt" id="tt" aria-label="Haftalık ders programı"></table></div>
+    </div>
     <div class="days" id="dayPick" aria-label="Gün seç"></div>
     <div class="legend">
       <span><i class="k-okul"></i>Okul</span><span><i class="k-calisma"></i>Ders / ödev</span><span><i class="k-gelecek"></i>Gelecek saati</span><span><i class="k-serbest"></i>Serbest</span><span><i class="k-kisisel"></i>Kişisel</span><span><i class="k-uyku"></i>Uyku</span>
@@ -670,6 +682,17 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     $('dots').innerHTML=html;
   }
 
+  const TT_SHORT={"Türk Dili ve Edebiyatı":"Edeb.","Temel Dini Bilgiler":"Din B.","Kur'an-ı Kerim":"Kur'an","Matematik":"Mat","Sağlık Bilgisi ve Trafik":"Sağlık","İngilizce":"İng","Coğrafya":"Coğ","Rehberlik":"Rehber","Biyoloji":"Bio","Beden Eğitimi":"Beden"};
+  function renderTT(){
+    const now=new Date(),today=now.getDay(),m=now.getHours()*60+now.getMinutes();
+    const L=today>=1&&today<=5?currentLesson(today,m):null;
+    $('ttNow').textContent=L?('şimdi: '+L.name):(today>=1&&today<=5&&m<mins('15:50')?'teneffüs':'');
+    let h='<tr><th></th>'+[1,2,3,4,5].map(d=>'<th class="'+(d===today?'today':'')+'">'+SHORT[d]+'</th>').join('')+'</tr>';
+    for(let k=0;k<8;k++){
+      h+='<tr><td class="tm">'+SLOTS[k][0]+'</td>'+[1,2,3,4,5].map(d=>{const n=LESSONS[d][k];const c=d===today?(L&&L.k===k?'cur':'today'):'';return '<td class="'+c+'" title="'+esc(n)+'">'+esc(TT_SHORT[n]||n)+'</td>'}).join('')+'</tr>';
+    }
+    $('tt').innerHTML=h;
+  }
   function renderProgram(){
     const today=new Date().getDay();
     const order=[1,2,3,4,5,6,0];
@@ -1040,11 +1063,11 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     try{history.replaceState(null,'','#'+tab)}catch(e){}
   }
 
-  function renderAll(){renderNow();renderChecklist();renderChain();renderProgram();renderRota();renderWords();renderTest();renderWeek();renderHack();renderTQ();renderXP();renderCountdown()}
+  function renderAll(){renderNow();renderChecklist();renderChain();renderProgram();renderRota();renderWords();renderTest();renderWeek();renderHack();renderTQ();renderTT();renderXP();renderCountdown()}
   renderAll();
   show((location.hash||'').slice(1));
   setStatus('');
-  setInterval(()=>{renderNow();if(!$('v-program').hidden)renderProgram()},30000);
+  setInterval(()=>{renderNow();if(!$('v-program').hidden){renderProgram();renderTT()}},30000);
   let lastKey=keyOf(new Date());
   setInterval(()=>{const k=keyOf(new Date());if(k!==lastKey){lastKey=k;state.progDay=new Date().getDay();renderAll()}},60000);
 
