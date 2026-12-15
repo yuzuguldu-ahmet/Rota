@@ -179,6 +179,25 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 @media (max-width:420px){.tabs button{font-size:12.5px;padding:10px 1px}.flash-word{font-size:36px}}
 @media (max-width:420px){.route{font-size:28px}.route .plane{width:40px}.now-title{font-size:32px}.hero-quote{font-size:36px}.blk{grid-template-columns:84px 4px minmax(0,1fr);gap:10px}.blk .t{font-size:11px}.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+.tq-q{font-weight:600;margin:4px 0 12px;line-height:1.45}
+.tq-opts{display:grid;gap:8px}
+.tq-opts button{text-align:start;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:48px}
+.tq-opts button.ok{border-color:var(--term);background:var(--accent-bg)}
+.tq-opts button.bad{border-color:#E5484D;background:rgba(229,72,77,.12)}
+.tq-term{background:#0A0E17;color:#C9D1D9;border-radius:12px;font-family:var(--mono);font-size:14px;overflow:hidden}
+.tq-term .tbar{padding:8px 12px;background:#161B26;color:#8B949E;font-size:12px}
+.tq-term .body{padding:12px 14px 14px}
+.tq-term .task{color:#8B949E;margin-bottom:10px;line-height:1.5}
+.tq-term .task b{color:#39FF88;font-weight:500}
+.tq-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tq-line .ps{color:#39FF88;white-space:nowrap}
+.tq-line input{flex:1 1 160px;min-width:0;background:transparent;border:0;border-bottom:1px solid #30363D;color:#fff;font:inherit;padding:6px 2px;outline:none}
+.tq-line input:focus{border-bottom-color:#39FF88}
+.tq-fb{margin-top:12px;padding:10px 12px;border-radius:8px;line-height:1.5}
+.tq-fb.ok{background:var(--accent-bg);border:1px solid var(--term)}
+.tq-fb.bad{background:rgba(229,72,77,.12);border:1px solid #E5484D}
+.tq-fb code{font-family:var(--mono);font-size:13px;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:4px}
+.tq-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
 /* ===== v3: modern + renkli + terminal ===== */
 :root{--display:"Space Grotesk","Segoe UI",sans-serif;
   --bg:#F3F5FA;--surface:#FFFFFF;--ink:#0D1321;--muted:#5B6478;--line:#E1E5EE;
@@ -353,6 +372,10 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
       <h2 style="margin-top:4px">AI Red Teamer yolunda</h2>
     </div>
     <div class="hk-stats" id="hkStats"></div>
+    <div class="card" id="tqCard">
+      <div class="row-head"><h3>Terminal quiz</h3><span class="label" id="tqInfo"></span></div>
+      <div id="tqArea"></div>
+    </div>
     <div class="card">
       <h3 style="margin-bottom:10px">Yeni ekle</h3>
       <form class="hk-form" id="hkForm" autocomplete="off">
@@ -584,12 +607,12 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const starify=s=>esc(s).replace('★','<span class="star">★</span>');
 
-  const state={days:{},goals:{},words:{},weeks:{},hack:null,progDay:new Date().getDay(),mode:'local',test:null,pendingDel:null};
+  const state={days:{},goals:{},words:{},weeks:{},hack:null,tq:null,progDay:new Date().getDay(),mode:'local',test:null,pendingDel:null};
   let db=null;
   const pend=new Set();
 
-  try{const raw=localStorage.getItem('rota-v1');if(raw){const o=JSON.parse(raw);state.days=o.days||{};state.goals=o.goals||{};state.words=o.words||{};state.weeks=o.weeks||{};state.hack=o.hack||null}}catch(e){}
-  function lsSave(){try{localStorage.setItem('rota-v1',JSON.stringify({days:state.days,goals:state.goals,words:state.words,weeks:state.weeks,hack:state.hack}))}catch(e){}}
+  try{const raw=localStorage.getItem('rota-v1');if(raw){const o=JSON.parse(raw);state.days=o.days||{};state.goals=o.goals||{};state.words=o.words||{};state.weeks=o.weeks||{};state.hack=o.hack||null;state.tq=o.tq||null}}catch(e){}
+  function lsSave(){try{localStorage.setItem('rota-v1',JSON.stringify({days:state.days,goals:state.goals,words:state.words,weeks:state.weeks,hack:state.hack,tq:state.tq}))}catch(e){}}
   const parseKey=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
   const todayKey=()=>keyOf(new Date());
   function mondayOf(dt){const x=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),12);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
@@ -887,6 +910,97 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     $('hk-name').value='';saveHack();renderHack();
   });
 
+  /* ---------- Terminal quiz ---------- */
+  const TQ_TERMS=[
+    ['nmap','Bir makinedeki açık portları ve çalışan servisleri tarayan araç.'],
+    ['port','Bir makinede servislerin dinlediği kapı numarası. Ör. 80 web, 22 SSH.'],
+    ['-sV (nmap)','Açık portlarda çalışan servislerin sürümünü de bulmasını söyleyen seçenek.'],
+    ['IP adresi','Ağdaki bir cihazın adresi. Ör. 10.10.47.112.'],
+    ['gobuster','Bir web sitesinde gizli klasör ve dosyaları, wordlist ile tek tek deneyerek bulan araç.'],
+    ['wordlist','Bir araca tek tek denemesi için verilen kelime listesi.'],
+    ['exploit','Bir güvenlik açığını kullanıp sisteme giren kod ya da yöntem.'],
+    ['reverse shell','Hedef makinenin sana bağlanıp kendi komut satırını vermesi.'],
+    ['privilege escalation','Normal kullanıcıdan daha yetkili bir kullanıcıya (root gibi) yükselmek.'],
+    ['root','Linux\'ta her şeyi yapabilen en yetkili kullanıcı.'],
+    ['SSH','Uzaktaki bir makineye güvenli komut satırı bağlantısı. Genelde port 22.'],
+    ['red team','Saldırgan gibi düşünüp bir kurumun savunmasını izinli şekilde test eden ekip.'],
+    ['prompt injection','Bir yapay zekâ modeline gizli ya da yanıltıcı talimat sokup kurallarını aştırmaya çalışmak.'],
+    ['jailbreak','Bir yapay zekâ modelini güvenlik kurallarının dışına çıkarmaya çalışmak.'],
+    ['CTF','Capture The Flag: gizli bayrakları bulduğun hacking yarışması.'],
+    ['EternalBlue','Blue odasında kullandığın, Windows SMB servisindeki açık (MS17-010).']
+  ];
+  const tqT=a=>a.trim().split(/\s+/).filter(Boolean);
+  const tqHas=(t,ip)=>t.includes(ip);
+  const TQ_CMDS=[
+    {q:ip=>'<b>'+ip+'</b> makinesini nmap ile tara.',ex:ip=>'nmap '+ip,ok:(t,ip)=>t[0]==='nmap'&&t.length===2&&t[1]===ip,why:'En basit tarama: nmap ve hedefin IP adresi.'},
+    {q:ip=>'<b>'+ip+'</b> makinesini tara, açık portlardaki servislerin <b>sürümlerini</b> de göster.',ex:ip=>'nmap -sV '+ip,ok:(t,ip)=>t[0]==='nmap'&&t.length===3&&t.includes('-sV')&&tqHas(t,ip),why:'-sV: servis sürümü (Service Version). V büyük harf.'},
+    {q:ip=>'<b>'+ip+'</b> makinesinde sadece <b>80. portu</b> tara.',ex:ip=>'nmap -p 80 '+ip,ok:(t,ip)=>t[0]==='nmap'&&tqHas(t,ip)&&(t.join(' ').includes('-p 80')||t.includes('-p80'))&&t.length<=4,why:'-p ile hangi portların taranacağını seçersin.'},
+    {q:ip=>'<b>'+ip+'</b> makinesindeki <b>bütün portları</b> (1–65535) tara.',ex:ip=>'nmap -p- '+ip,ok:(t,ip)=>t[0]==='nmap'&&tqHas(t,ip)&&(t.includes('-p-')||t.join(' ').includes('-p 1-65535')||t.includes('-p1-65535')),why:'-p- bütün portlar demek. nmap normalde sadece en yaygın 1000 portu tarar.'},
+    {q:()=>'Hangi kullanıcı olarak girdiğini öğren.',ex:()=>'whoami',ok:t=>t.length===1&&t[0]==='whoami',why:'whoami = "ben kimim". Bir makineye girince ilk yazılan komut.'},
+    {q:()=>'Şu an hangi klasörde olduğunu göster.',ex:()=>'pwd',ok:t=>t.length===1&&t[0]==='pwd',why:'pwd = print working directory, bulunduğun klasörün yolu.'},
+    {q:()=>'Bulunduğun klasördeki dosyaları, <b>gizli dosyalar dahil</b> listele.',ex:()=>'ls -la',ok:t=>t[0]==='ls'&&t.length===2&&['-la','-al','-a','-lah'].includes(t[1]),why:'ls listeler, -a gizli dosyaları (nokta ile başlayanları) da gösterir.'},
+    {q:()=>'<b>flag.txt</b> dosyasının içini oku.',ex:()=>'cat flag.txt',ok:t=>t.length===2&&t[0]==='cat'&&t[1]==='flag.txt',why:'cat dosyanın içini ekrana yazar. CTF\'lerde bayrak hep böyle okunur.'},
+    {q:ip=>'<b>http://'+ip+'</b> sitesinde gizli klasörleri <b>common.txt</b> wordlist\'iyle gobuster kullanarak ara.',ex:ip=>'gobuster dir -u http://'+ip+' -w common.txt',ok:(t,ip)=>{if(t[0]!=='gobuster'||t[1]!=='dir')return false;const u=t.indexOf('-u'),w=t.indexOf('-w');return u>1&&w>1&&t[u+1]==='http://'+ip&&/common\.txt$/.test(t[w+1]||'')&&t.length===6},why:'dir = klasör arama modu, -u = hedef adres, -w = wordlist.'},
+    {q:ip=>'<b>'+ip+'</b> makinesine <b>ahmet</b> kullanıcısıyla SSH ile bağlan.',ex:ip=>'ssh ahmet@'+ip,ok:(t,ip)=>t.length===2&&t[0]==='ssh'&&t[1]==='ahmet@'+ip,why:'ssh kullanıcı@adres. Arada boşluk yok.'},
+    {q:ip=>'<b>'+ip+'</b> makinesi açık mı diye <b>4 kere ping</b> at.',ex:ip=>'ping -c 4 '+ip,ok:(t,ip)=>t[0]==='ping'&&tqHas(t,ip)&&(t.join(' ').includes('-c 4')||t.includes('-c4'))&&t.length<=4,why:'-c 4: 4 paket gönder ve dur. Yazmazsan Linux\'ta ping durmaz.'}
+  ];
+  const tqIP=()=>'10.10.'+(1+Math.floor(Math.random()*254))+'.'+(1+Math.floor(Math.random()*254));
+  const tqShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  let tq=null;
+  if(!state.tq)state.tq={done:0,best:0};
+  function tqStart(){
+    const terms=tqShuf(TQ_TERMS.map((_,i)=>i)).slice(0,4).map(i=>{
+      const others=tqShuf(TQ_TERMS.map((_,j)=>j).filter(j=>j!==i)).slice(0,3);
+      return {k:'term',i,opts:tqShuf([i,...others])};
+    });
+    const cmds=tqShuf(TQ_CMDS.map((_,i)=>i)).slice(0,4).map(i=>({k:'cmd',i,ip:tqIP()}));
+    const qs=[];for(let n=0;n<4;n++)qs.push(terms[n],cmds[n]);
+    tq={qs,n:0,score:0,ans:null};renderTQ();
+  }
+  function tqHint(v,c,ip){
+    const norm=x=>tqT(x).join(' ');
+    const ex=c.ex(ip);
+    if(norm(v).toLowerCase()===ex.toLowerCase())return 'Büyük-küçük harfe dikkat! Linux ikisini farklı görür.';
+    if(norm(v).replace(/ /g,'')===ex.replace(/ /g,''))return 'Boşluklar eksik ya da fazla. Komut ile seçenekler arasında boşluk olmalı.';
+    const ips=v.match(/\d+\.\d+\.\d+\.\d+/g);
+    if(ips&&ips.some(x=>x!==ip)&&ex.includes(ip))return 'IP adresini kontrol et, hedef '+ip+'.';
+    return '';
+  }
+  function renderTQ(){
+    const A=$('tqArea');
+    $('tqInfo').textContent=state.tq.done?('en iyi '+state.tq.best+'/8'):'';$('tqInfo').hidden=!state.tq.done;
+    if(!tq){
+      A.innerHTML='<p class="status" style="margin:0 0 12px">8 soru: 4 terim, 4 terminal görevi. Terminalde komutu kendin yazarsın, IP her seferinde değişir.</p><button class="btn accent" type="button" id="tqGo" style="width:100%;min-height:48px">Quizi başlat</button>';
+      $('tqGo').onclick=tqStart;return;
+    }
+    if(tq.n>=tq.qs.length){
+      const s=tq.score;
+      A.innerHTML='<p class="tq-q" style="font-size:20px">'+s+' / 8 '+(s===8?'· kusursuz, root oldun':s>=6?'· iyi iş':'· tekrar dene')+'</p><p class="status" style="margin:0 0 12px">Her bitirdiğin quiz +20 XP.</p><button class="btn accent" type="button" id="tqGo" style="width:100%;min-height:48px">Yeniden</button>';
+      $('tqGo').onclick=tqStart;return;
+    }
+    const q=tq.qs[tq.n],head='<span class="label">Soru '+(tq.n+1)+' / 8</span>';
+    let h='';
+    if(q.k==='term'){
+      const [term,def]=TQ_TERMS[q.i];
+      h=head+'<p class="tq-q">'+esc(term)+' nedir?</p><div class="tq-opts">'+q.opts.map(o=>{
+        let cls='';if(tq.ans){if(o===q.i)cls='ok';else if(o===tq.ans.pick)cls='bad'}
+        return '<button type="button" data-tqo="'+o+'" class="'+cls+'"'+(tq.ans?' disabled':'')+'>'+esc(TQ_TERMS[o][1])+'</button>'}).join('')+'</div>';
+      if(tq.ans)h+='<div class="tq-fb '+(tq.ans.ok?'ok':'bad')+'">'+(tq.ans.ok?'Doğru!':'Yanlış.')+' <b>'+esc(term)+'</b>: '+esc(def)+'</div>';
+    }else{
+      const c=TQ_CMDS[q.i];
+      h=head+'<div class="tq-term" style="margin-top:8px"><div class="tbar"><i></i><i></i><i></i><span>terminal</span></div><div class="body"><div class="task"># Görev: '+c.q(q.ip)+'</div>'+
+        '<form class="tq-line" id="tqForm" autocomplete="off"><span class="ps">root@kali:~#</span><input id="tqIn" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Komut"'+(tq.ans?' disabled value="'+esc(tq.ans.v)+'"':'')+'></form></div></div>';
+      if(tq.ans)h+='<div class="tq-fb '+(tq.ans.ok?'ok':'bad')+'">'+(tq.ans.ok?'Doğru! ':'Yanlış. '+(tq.ans.hint?esc(tq.ans.hint)+' ':''))+'Doğrusu: <code>'+esc(c.ex(q.ip))+'</code><br>'+esc(c.why)+'</div>';
+      else h+='<div class="tq-foot"><span class="status">Yazıp Enter\'a bas</span><button class="btn accent" type="button" id="tqRun">Çalıştır</button></div>';
+    }
+    if(tq.ans)h+='<div class="tq-foot"><span class="label">Puan '+tq.score+'</span><button class="btn accent" type="button" id="tqNext" style="min-height:44px">'+(tq.n===7?'Sonucu gör':'Sonraki')+'</button></div>';
+    A.innerHTML=h;
+    A.querySelectorAll('[data-tqo]').forEach(b=>b.onclick=()=>{if(tq.ans)return;const pick=+b.dataset.tqo,ok=pick===q.i;if(ok)tq.score++;tq.ans={pick,ok};renderTQ()});
+    const run=()=>{const v=$('tqIn').value;if(!v.trim())return;const c=TQ_CMDS[q.i],ok=c.ok(tqT(v),q.ip);if(ok)tq.score++;tq.ans={v,ok,hint:ok?'':tqHint(v,c,q.ip)};renderTQ()};
+    if($('tqForm')){$('tqForm').onsubmit=e=>{e.preventDefault();run()};if(!tq.ans){$('tqRun').onclick=run;$('tqIn').focus({preventScroll:true})}}
+    if($('tqNext'))$('tqNext').onclick=()=>{tq.n++;tq.ans=null;if(tq.n>=tq.qs.length){state.tq={done:(state.tq.done||0)+1,best:Math.max(state.tq.best||0,tq.score)};lsSave();renderXP()}renderTQ()};
+  }
+
   /* ---------- XP ve seviye ---------- */
   const RANKS=[[1,'Script Kiddie'],[3,'Junior Hacker'],[5,'Pentester'],[8,'Red Teamer'],[11,'AI Red Teamer']];
   const lvlXP=l=>50*(l-1)*(l-1);
@@ -896,7 +1010,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     const words=Object.keys(state.words).length;
     const hk=Object.values(state.hack||{}).filter(v=>v.d).reduce((a,v)=>a+(HK_XP[v.t]||0),0);
     const goals=Object.values(state.goals).filter(Boolean).length;
-    const src=[['Kart maddesi',checks*10],['Tam gün',full*25],['Kelime',words*5],['Hacking',hk],['Hedef',goals*30]];
+    const src=[['Kart maddesi',checks*10],['Tam gün',full*25],['Kelime',words*5],['Hacking',hk],['Hedef',goals*30],['Terminal quiz',((state.tq&&state.tq.done)||0)*20]];
     return {xp:src.reduce((a,s)=>a+s[1],0),src};
   }
   function renderXP(){
@@ -926,7 +1040,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     try{history.replaceState(null,'','#'+tab)}catch(e){}
   }
 
-  function renderAll(){renderNow();renderChecklist();renderChain();renderProgram();renderRota();renderWords();renderTest();renderWeek();renderHack();renderXP();renderCountdown()}
+  function renderAll(){renderNow();renderChecklist();renderChain();renderProgram();renderRota();renderWords();renderTest();renderWeek();renderHack();renderTQ();renderXP();renderCountdown()}
   renderAll();
   show((location.hash||'').slice(1));
   setStatus('');
