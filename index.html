@@ -211,6 +211,11 @@ input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent-strong);o
 .say{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:36px;min-height:32px;cursor:pointer;font-size:15px;padding:0 6px;vertical-align:middle}
 .defs small{display:block;margin-top:4px;color:var(--muted);font-style:italic}
 .tip{background:var(--accent-bg);border:1px solid var(--term);border-radius:8px;padding:6px 10px}
+details.ipa{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+details.ipa summary{cursor:pointer;font-weight:600}
+details.ipa table{width:100%;border-collapse:collapse;font-size:13px}
+details.ipa th,details.ipa td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+details.ipa td:first-child{font-family:var(--mono);font-size:15px;white-space:nowrap}
 /* ===== v3: modern + renkli + terminal ===== */
 :root{--display:"Space Grotesk","Segoe UI",sans-serif;
   --bg:#F3F5FA;--surface:#FFFFFF;--ink:#0D1321;--muted:#5B6478;--line:#E1E5EE;
@@ -418,6 +423,38 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
         <div class="field"><label for="nw-sent">Geçtiği cümle</label><input type="text" id="nw-sent" placeholder="ör. The journey to Madrid took three hours."></div>
         <button class="btn" type="submit" id="nw-add">Deftere ekle</button>
         <span class="status" id="wordStatus"></span>
+        <details class="ipa">
+          <summary>Okunuş işaretleri ne demek? (/ʃ/, /θ/, ˈ …)</summary>
+          <p class="status" style="margin:8px 0">Sözlükteki /…/ arasındaki yazı, kelimenin <b>nasıl okunduğunu</b> gösterir (IPA). Türkçedeki en yakın sesle:</p>
+          <table>
+            <tr><th>İşaret</th><th>Türkçe yakını</th><th>Örnek</th></tr>
+            <tr><td>ʃ</td><td>ş</td><td><b>sh</b>e /ʃiː/</td></tr>
+            <tr><td>tʃ</td><td>ç</td><td><b>ch</b>air</td></tr>
+            <tr><td>dʒ</td><td>c</td><td><b>j</b>ump</td></tr>
+            <tr><td>ʒ</td><td>j</td><td>televi<b>s</b>ion</td></tr>
+            <tr><td>θ</td><td>dil dişlerin arasında, sert "t"</td><td><b>th</b>ink</td></tr>
+            <tr><td>ð</td><td>dil dişlerin arasında, yumuşak "d"</td><td><b>th</b>is</td></tr>
+            <tr><td>ŋ</td><td>genizden "n", g okunmaz</td><td>si<b>ng</b></td></tr>
+            <tr><td>w</td><td>dudaklar yuvarlak "u-v"</td><td><b>w</b>e</td></tr>
+            <tr><td>j</td><td>y</td><td><b>y</b>es</td></tr>
+            <tr><td>æ</td><td>a ile e arası</td><td>c<b>a</b>t</td></tr>
+            <tr><td>ʌ</td><td>kısa, sert a</td><td>c<b>u</b>p</td></tr>
+            <tr><td>ə</td><td>vurgusuz, kısacık ı</td><td><b>a</b>bout</td></tr>
+            <tr><td>ɪ</td><td>kısa i</td><td>s<b>i</b>t</td></tr>
+            <tr><td>iː</td><td>uzun i</td><td>s<b>ee</b></td></tr>
+            <tr><td>ʊ</td><td>kısa u</td><td>b<b>oo</b>k</td></tr>
+            <tr><td>uː</td><td>uzun u</td><td>f<b>oo</b>d</td></tr>
+            <tr><td>ɑː</td><td>uzun a</td><td>c<b>a</b>r</td></tr>
+            <tr><td>ɔː</td><td>uzun o</td><td>s<b>aw</b></td></tr>
+            <tr><td>ɜː</td><td>ö'ye yakın</td><td>b<b>ir</b>d</td></tr>
+            <tr><td>eɪ / aɪ / ɔɪ</td><td>ey / ay / oy</td><td>d<b>ay</b>, m<b>y</b>, b<b>oy</b></td></tr>
+            <tr><td>aʊ</td><td>av (kısa)</td><td>n<b>ow</b></td></tr>
+            <tr><td>oʊ / əʊ</td><td>ou (US / UK)</td><td>g<b>o</b></td></tr>
+            <tr><td>ˈ</td><td>arkasındaki hece <b>vurgulu</b></td><td>/ˌsɛvənˈtiːn/ 17 · /ˈsɛvənti/ 70</td></tr>
+            <tr><td>ː</td><td>önündeki ses <b>uzun</b></td><td>/iː/</td></tr>
+          </table>
+          <p class="status" style="margin:8px 0 0">US: Amerikan İngilizcesi (SAT, MIT). UK: İngiliz İngilizcesi (IELTS). İkisi de doğru, tek birini seçip ona alış.</p>
+        </details>
         <span class="status" style="font-size:12px">Tanımlar: Wiktionary (dictionaryapi.dev) ve WordNet (Datamuse) · 🔊 telaffuz</span>
       </form>
     </div>
@@ -761,9 +798,9 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   function renderWords(){
     const list=sortedWords();
     $('wordCount').textContent=list.length+' kelime';
-    $('wordList').innerHTML=list.length?list.map(([id,w])=>'<div class="witem"><div><b>'+esc(w.w)+'</b>'+(w.ph?' <span class="ph">'+esc(w.ph)+'</span>':'')+' <button type="button" class="say" data-sayw="'+id+'" aria-label="Dinle">🔊</button> · <span class="m">'+esc(w.m)+'</span>'+(w.s?'<div class="s">'+esc(w.s)+'</div>':'')+(w.known?'<div class="k">✓ '+w.known+' kez bildin</div>':'')+'</div><button type="button" class="del'+(state.pendingDel===id?' sure':'')+'" data-del="'+id+'">'+(state.pendingDel===id?'Emin misin?':'Sil')+'</button></div>').join(''):'<p class="empty">Defter boş. İlk kelimeni yukarıdan ekle.</p>';
+    $('wordList').innerHTML=list.length?list.map(([id,w])=>'<div class="witem"><div><b>'+esc(w.w)+'</b>'+(w.ph?' <span class="ph">'+esc(w.ph)+'</span>':'')+' <button type="button" class="say" data-sayw="'+id+'" data-acc="us" aria-label="Amerikan telaffuzu">🔊 US</button><button type="button" class="say" data-sayw="'+id+'" data-acc="uk" aria-label="İngiliz telaffuzu">🔊 UK</button> · <span class="m">'+esc(w.m)+'</span>'+(w.s?'<div class="s">'+esc(w.s)+'</div>':'')+(w.known?'<div class="k">✓ '+w.known+' kez bildin</div>':'')+'</div><button type="button" class="del'+(state.pendingDel===id?' sure':'')+'" data-del="'+id+'">'+(state.pendingDel===id?'Emin misin?':'Sil')+'</button></div>').join(''):'<p class="empty">Defter boş. İlk kelimeni yukarıdan ekle.</p>';
   }
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-sayw]');if(!b)return;const w=state.words[b.dataset.sayw];if(w)sayWord(w.w.replace(/\s*→.*$/,'').replace(/\(.*\)/,'').trim(),w.au)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-sayw]');if(!b)return;const w=state.words[b.dataset.sayw];if(w){const uk=b.dataset.acc==='uk';sayWord(w.w.replace(/\s*→.*$/,'').replace(/\(.*\)/,'').trim(),uk?w.auk:w.au,uk?'en-GB':'en-US')}});
   function renderTest(){
     const isSun=new Date().getDay()===0;
     $('testBadge').innerHTML=isSun?'<span class="pill">BUGÜN QUIZ GÜNÜ</span>':'';
@@ -794,12 +831,13 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   }
   /* sözlük: dictionaryapi.dev (Wiktionary) */
   let lookTok=0;
-  function sayWord(w,au){
+  function sayWord(w,au,lang){
+    lang=lang||'en-US';
     try{
       if(au){const a=new Audio(au);a.play().catch(()=>speak(w));return}
       speak(w);
     }catch(e){}
-    function speak(t){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
+    function speak(t){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
   }
   async function datamuse(w){
     try{
@@ -813,7 +851,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     const w=$('nw-word').value.trim().toLowerCase();const box=$('nw-defs');
     if(!/^[a-z][a-z' -]{0,40}$/.test(w)){box.innerHTML=w?'<p>Sadece İngilizce harflerle yaz.</p>':'';return}
     const tok=++lookTok;box.innerHTML='<p>Sözlükte aranıyor…</p>';box._defs=null;box._ph='';box._au='';
-    let defs=[],ph='',au='',base='';
+    let defs=[],ph='',au='',auk='',base='';
     try{
       const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
       if(tok!==lookTok)return;
@@ -821,7 +859,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
         const data=await r.json();
         (Array.isArray(data)?data:[]).forEach(en=>{
           if(!ph)ph=en.phonetic||((en.phonetics||[]).find(x=>x.text)||{}).text||'';
-          if(!au)au=((en.phonetics||[]).find(x=>x.audio&&/^https:\/\//.test(x.audio))||{}).audio||'';
+          (en.phonetics||[]).forEach(x=>{if(!x.audio||!/^https:\/\//.test(x.audio))return;if(/-us\.mp3$/.test(x.audio)&&!au)au=x.audio;else if(/-uk\.mp3$/.test(x.audio)&&!auk)auk=x.audio});
           (en.meanings||[]).forEach(m=>{let k=0;(m.definitions||[]).forEach(d=>{if(d.definition&&k<2&&defs.length<6){defs.push({p:m.partOfSpeech||'',d:d.definition,e:d.example||''});k++}})});
         });
       }else if(r.status!==404)throw new Error(r.status);
@@ -829,8 +867,8 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     if(!defs.length){defs=await datamuse(w);if(tok!==lookTok)return}
     if(!defs.length){box.innerHTML='<p>Sözlükte bulunamadı. Anlamını kendin yaz.</p>';return}
     defs.forEach(x=>{const m=x.d.match(/(?:simple )?past(?: tense)?(?: and past participle)? of ([a-z]+)/i)||x.d.match(/past participle of ([a-z]+)/i);if(m&&!base)base=m[1]});
-    box._defs=defs;box._ph=ph;box._au=au;
-    box.innerHTML='<div class="lk-head"><b>'+esc(w)+'</b>'+(ph?' <span class="ph">'+esc(ph)+'</span>':'')+' <button type="button" class="say" data-say="1" aria-label="Telaffuzu dinle">🔊</button></div>'+
+    box._defs=defs;box._ph=ph;box._au=au;box._auk=auk;
+    box.innerHTML='<div class="lk-head"><b>'+esc(w)+'</b>'+(ph?' <span class="ph">'+esc(ph)+'</span>':'')+' <button type="button" class="say" data-say="us" aria-label="Amerikan telaffuzu">🔊 US</button><button type="button" class="say" data-say="uk" aria-label="İngiliz telaffuzu">🔊 UK</button></div>'+
       (base?'<p class="tip">Geçmiş zaman hali. Kökü: <b>'+esc(base)+'</b> · istersen onu da ara.</p>':'')+
       '<p>Doğru anlamı seç:</p>'+defs.map((x,i)=>'<button type="button" data-def="'+i+'" aria-pressed="'+(i===0)+'"><i>'+esc(x.p)+'</i>'+esc(x.d)+(x.e?'<small>"'+esc(x.e)+'"</small>':'')+'</button>').join('')+
       '<p class="status" style="margin:6px 0 0">Kaynak: Wiktionary / WordNet</p>';
@@ -838,7 +876,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
   }
   $('nw-look').addEventListener('click',lookUp);
   $('nw-word').addEventListener('change',()=>{if(!$('nw-mean').value.trim()||$('nw-defs')._defs)lookUp()});
-  $('nw-defs').addEventListener('click',e=>{if(e.target.closest('[data-say]')){const bx=$('nw-defs');sayWord($('nw-word').value.trim(),bx._au);return}const b=e.target.closest('[data-def]');if(!b)return;const box=$('nw-defs');const x=(box._defs||[])[+b.dataset.def];if(!x)return;$('nw-mean').value=x.d;box.querySelectorAll('[data-def]').forEach(y=>y.setAttribute('aria-pressed',String(y===b)))});
+  $('nw-defs').addEventListener('click',e=>{{const sb=e.target.closest('[data-say]');if(sb){const bx=$('nw-defs');const uk=sb.dataset.say==='uk';sayWord($('nw-word').value.trim(),uk?bx._auk:bx._au,uk?'en-GB':'en-US');return}}const b=e.target.closest('[data-def]');if(!b)return;const box=$('nw-defs');const x=(box._defs||[])[+b.dataset.def];if(!x)return;$('nw-mean').value=x.d;box.querySelectorAll('[data-def]').forEach(y=>y.setAttribute('aria-pressed',String(y===b)))});
   function weekWords(){
     const m=mondayOf(new Date());const prev=new Date(m);prev.setDate(prev.getDate()-7);const from=keyOf(prev);
     return Object.keys(state.words).filter(id=>(state.words[id].day||'')>=from);
@@ -854,9 +892,9 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
     const w=$('nw-word').value.trim(),m=$('nw-mean').value.trim(),s=$('nw-sent').value.trim();
     if(!w||!m){$('wordStatus').textContent='Kelimeyi ve anlamını yaz.';return}
     const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    const bx=$('nw-defs');state.words[id]={w,m,s,t:Date.now(),day:todayKey(),known:0};if(bx._ph)state.words[id].ph=bx._ph;if(bx._au)state.words[id].au=bx._au;
+    const bx=$('nw-defs');state.words[id]={w,m,s,t:Date.now(),day:todayKey(),known:0};if(bx._ph)state.words[id].ph=bx._ph;if(bx._au)state.words[id].au=bx._au;if(bx._auk)state.words[id].auk=bx._auk;
     saveWord(id);
-    $('nw-word').value='';$('nw-mean').value='';$('nw-sent').value='';$('nw-defs').innerHTML='';$('nw-defs')._defs=null;$('nw-defs')._ph='';$('nw-defs')._au='';$('nw-word').focus();
+    $('nw-word').value='';$('nw-mean').value='';$('nw-sent').value='';$('nw-defs').innerHTML='';$('nw-defs')._defs=null;$('nw-defs')._ph='';$('nw-defs')._au='';$('nw-defs')._auk='';$('nw-word').focus();
     $('wordStatus').textContent='"'+w+'" deftere eklendi';
     const d=new Date().getDay();if(d>=1&&d<=5)setCheck('kelime',true);
     renderWords();renderTest();renderWeek();
