@@ -418,5 +418,89 @@
   "m": "The point where a line crosses the x-axis (where y = 0).",
   "s": "Find the x-intercept by putting y = 0.",
   "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-sit",
+  "w": "sit → sat → sat",
+  "m": "Irregular verb: to rest on a chair or seat. Past: sat. Past participle: sat.",
+  "s": "Today I sit. Yesterday I sat. I have sat.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-feel",
+  "w": "feel → felt → felt",
+  "m": "Irregular verb: to have a feeling or emotion. Past: felt. Past participle: felt.",
+  "s": "Today I feel. Yesterday I felt. I have felt.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-lie",
+  "w": "lie → lay → lain",
+  "m": "Irregular verb: to be in a flat position (lying = present form). Past: lay. Past participle: lain.",
+  "s": "Today I lie. Yesterday I lay. I have lain.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-stand",
+  "w": "stand → stood → stood",
+  "m": "Irregular verb: to be on your feet. Past: stood. Past participle: stood.",
+  "s": "Today I stand. Yesterday I stood. I have stood.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-hide",
+  "w": "hide → hid → hidden",
+  "m": "Irregular verb: to put something where no one can find it. Past: hid. Past participle: hidden.",
+  "s": "Today I hide. Yesterday I hid. I have hidden.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-ride",
+  "w": "ride → rode → ridden",
+  "m": "Irregular verb: to sit on and control a horse, bike, etc.. Past: rode. Past participle: ridden.",
+  "s": "Today I ride. Yesterday I rode. I have ridden.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-think",
+  "w": "think → thought → thought",
+  "m": "Irregular verb: to use your mind; to have an opinion. Past: thought. Past participle: thought.",
+  "s": "Today I think. Yesterday I thought. I have thought.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-get",
+  "w": "get → got → got / gotten",
+  "m": "Irregular verb: to receive, become or arrive. Past: got. Past participle: got / gotten.",
+  "s": "Today I get. Yesterday I got. I have got.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-be",
+  "w": "be → was / were → been",
+  "m": "Irregular verb: to exist; am / is / are. Past: was / were. Past participle: been.",
+  "s": "Today I be. Yesterday I was. I have been.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-write",
+  "w": "write → wrote → written",
+  "m": "Irregular verb: to put words on paper or a screen. Past: wrote. Past participle: written.",
+  "s": "Today I write. Yesterday I wrote. I have written.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-find",
+  "w": "find → found → found",
+  "m": "Irregular verb: to discover something you were looking for. Past: found. Past participle: found.",
+  "s": "Today I find. Yesterday I found. I have found.",
+  "day": "2026-12-16"
+ },
+ {
+  "id": "k1216-irr-see",
+  "w": "see → saw → seen",
+  "m": "Irregular verb: to notice with your eyes. Past: saw. Past participle: seen.",
+  "s": "Today I see. Yesterday I saw. I have seen.",
+  "day": "2026-12-16"
  }
 ]
