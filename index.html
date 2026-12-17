@@ -1151,7 +1151,7 @@ select{font:15px var(--body);color:var(--ink);background:var(--bg);border:1px so
       list.forEach((it,i)=>{
         if(!it||!it.id||!it.w||done.includes(it.id))return;done.push(it.id);
         const key=String(it.w).trim().toLowerCase();if(have.has(key))return;have.add(key);
-        const id='c'+it.id;state.words[id]={w:String(it.w),m:String(it.m||''),s:String(it.s||''),t:now-i,day:it.day||todayKey(),known:0};
+        const id='c'+it.id;state.words[id]={w:String(it.w),m:String(it.m||''),s:String(it.s||''),t:now-i,day:it.day||todayKey(),known:0};if(it.ph)state.words[id].ph=String(it.ph);
         added++;if(db)saveWord(id);
       });
       try{localStorage.setItem('rota-imp',JSON.stringify(done))}catch(e){}

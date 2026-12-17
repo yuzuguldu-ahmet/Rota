@@ -516,5 +516,29 @@
   "m": "A large building at a university where students live and sleep.",
   "s": "First-year students at MIT usually live in a dormitory.",
   "day": "2026-12-17"
+ },
+ {
+  "id": "k1217-giveup",
+  "w": "give up",
+  "ph": "/ɡɪv ˈʌp/",
+  "m": "To stop trying.",
+  "s": "Never give up!",
+  "day": "2026-12-17"
+ },
+ {
+  "id": "k1217-laughat",
+  "w": "laugh at",
+  "ph": "/ˈlæf æt/",
+  "m": "To make fun of someone.",
+  "s": "Some people will laugh at you.",
+  "day": "2026-12-17"
+ },
+ {
+  "id": "k1217-believein",
+  "w": "believe in",
+  "ph": "/bɪˈliːv ɪn/",
+  "m": "To trust that someone can do something.",
+  "s": "Some people will believe in you.",
+  "day": "2026-12-17"
  }
 ]
