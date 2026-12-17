@@ -502,5 +502,19 @@
   "m": "Irregular verb: to notice with your eyes. Past: saw. Past participle: seen.",
   "s": "Today I see. Yesterday I saw. I have seen.",
   "day": "2026-12-16"
+ },
+ {
+  "id": "k1217-dorm",
+  "w": "dorm",
+  "m": "A building where university students live; short for dormitory.",
+  "s": "Which dorm are you in?",
+  "day": "2026-12-17"
+ },
+ {
+  "id": "k1217-dormitory",
+  "w": "dormitory",
+  "m": "A large building at a university where students live and sleep.",
+  "s": "First-year students at MIT usually live in a dormitory.",
+  "day": "2026-12-17"
  }
 ]
